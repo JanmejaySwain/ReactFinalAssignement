@@ -1,0 +1,233 @@
+.at-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    background-color: #F8F9FA;
+}
+
+.at-top-bar {
+    background-color: #8D0A0A;
+    color: white;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.at-content {
+    padding: 1rem 1.5rem;
+}
+
+.at-card {
+    background: white;
+    border: 1px solid #EAECF0;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    margin-bottom: 1rem;
+}
+
+/* Filter Bar */
+.at-filter-form {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+.at-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.at-label {
+    font-size: 0.8rem;
+    color: #475467;
+    font-weight: 500;
+}
+
+.at-input {
+    border: 1px solid #D0D5DD;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    color: #101828;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.at-input:focus {
+    border-color: #8D0A0A;
+    box-shadow: 0 0 0 4px rgba(141, 10, 10, 0.05);
+}
+
+.at-btn-maroon {
+    background-color: #8D0A0A;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.at-btn-maroon:hover {
+    background-color: #720808;
+}
+
+/* Actions Bar */
+.at-table-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.at-search-wrap {
+    position: relative;
+    width: 300px;
+}
+
+.at-search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #667085;
+}
+
+.at-search-input {
+    width: 100%;
+    padding: 8px 10px 8px 36px;
+    border: 1px solid #D0D5DD;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.at-btn-download {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #475467;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Table Area */
+.at-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #EAECF0;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.at-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.at-table th {
+    background-color: #F9FAFB;
+    color: #475467;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid #EAECF0;
+    position: sticky;
+    top: 0;
+}
+
+.at-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #EAECF0;
+    color: #475467;
+}
+
+.at-table tr:hover {
+    background-color: #F9FAFB;
+}
+
+.at-table tr:nth-child(even) {
+    background-color: #FCFCFD;
+}
+
+.at-addr-cell {
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.truncate-text {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Scrollbar Styling */
+.at-table-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.at-table-wrapper::-webkit-scrollbar-track {
+    background: #F9FAFB;
+}
+
+.at-table-wrapper::-webkit-scrollbar-thumb {
+    background: #D0D5DD;
+    border-radius: 4px;
+}
+
+.at-table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #98A2B3;
+}
+
+/* Pagination */
+.at-pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 2rem;
+    font-size: 0.8rem;
+    color: #475467;
+    margin-top: 1rem;
+}
+
+.at-page-size select {
+    margin-left: 8px;
+    border: 1px solid #D0D5DD;
+    border-radius: 4px;
+    padding: 2px 4px;
+}
+
+.at-page-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.at-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #D0D5DD;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+}
+
+.at-nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.flex-2 { flex: 2; }

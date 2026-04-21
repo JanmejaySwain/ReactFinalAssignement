@@ -1,0 +1,527 @@
+.create-cbc-container {
+    padding: 1.5rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.cbc-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2rem;
+    margin-bottom: 2rem;
+}
+
+.cbc-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.cbc-field-label {
+    font-size: 0.85rem;
+    color: #1D2939;
+    font-weight: 600;
+}
+
+.cbc-input, .cbc-select {
+    border: 1px solid #D0D5DD;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    color: #1D2939;
+    outline: none;
+    transition: all 0.2s;
+    background: white;
+}
+
+.cbc-input:focus, .cbc-select:focus {
+    border-color: #8D0A0A;
+    box-shadow: 0 0 0 4px rgba(141, 10, 10, 0.05);
+}
+
+.cbc-input-readonly {
+    background-color: #F9FAFB;
+    color: #667085;
+}
+
+.cbc-tel-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tel-std { width: 100px; }
+.tel-num { flex: 1; }
+
+/* File Upload Boxes */
+.cbc-upload-box {
+    position: relative;
+    border: 2px dashed #D0D5DD;
+    border-radius: 8px;
+    background: #F9FAFB;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.cbc-upload-box:hover {
+    border-color: #8D0A0A;
+    background: #FFF0F0;
+}
+
+.cbc-file-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.cbc-upload-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    color: #667085;
+    font-size: 0.85rem;
+    width: 100%;
+    cursor: pointer;
+}
+
+.cbc-upload-icon {
+    color: #8D0A0A;
+}
+
+/* Terms Section */
+.cbc-terms {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 2.5rem;
+    background: #FCFCFD;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #EAECF0;
+}
+
+.cbc-terms input {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    accent-color: #8D0A0A;
+}
+
+.cbc-terms label {
+    font-size: 0.8rem;
+    color: #475467;
+    line-height: 1.5;
+}
+
+/* Actions Section */
+.cbc-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #EAECF0;
+}
+
+.cbc-btn-maroon {
+    background-color: #8D0A0A;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 32px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cbc-btn-maroon:hover {
+    background-color: #720808;
+}
+
+.cbc-btn-outline {
+    background: white;
+    border: 1.5px solid #8D0A0A;
+    color: #8D0A0A;
+    border-radius: 6px;
+    padding: 10px 32px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cbc-btn-outline:hover {
+    background-color: #FFF0F0;
+}
+
+@media (max-width: 768px) {
+    .cbc-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Multi-select Dropdown */
+.cbc-multiselect {
+    position: relative;
+    width: 100%;
+}
+
+.cbc-multiselect-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #D0D5DD;
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #1D2939;
+    min-height: 44px;
+}
+
+.cbc-multiselect-header span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 90%;
+}
+
+.cbc-chevron {
+    transition: transform 0.2s;
+    color: #667085;
+}
+
+.cbc-chevron.active {
+    transform: rotate(180deg);
+}
+
+.cbc-multiselect-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #EAECF0;
+    border-radius: 6px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.cbc-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.1s;
+    border-radius: 4px;
+}
+
+.cbc-feature-item:hover {
+    background-color: #F9FAFB;
+}
+
+.cbc-feature-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #8D0A0A;
+}
+
+.cbc-feature-item span {
+    font-size: 0.85rem;
+    color: #475467;
+}
+
+/* Scrollbar for multi-select */
+.cbc-multiselect-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cbc-multiselect-list::-webkit-scrollbar-track {
+    background: #F9FAFB;
+}
+
+.cbc-multiselect-list::-webkit-scrollbar-thumb {
+    background: #D0D5DD;
+    border-radius: 4px;
+}
+
+.cbc-multiselect-list::-webkit-scrollbar-thumb:hover {
+    background: #8D0A0A;
+}
+
+/* File Upload Progress & Status */
+.cbc-upload-box.uploaded {
+    border: 1px solid #12B76A;
+    background: #F0FDF4;
+}
+
+.cbc-upload-box.error {
+    border-color: #F04438;
+    background: #FEF3F2;
+}
+
+.success-icon {
+    color: #12B76A !important;
+}
+
+.error-icon {
+    color: #F04438 !important;
+}
+
+.cbc-upload-progress-track {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #F2F4F7;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+}
+
+.cbc-upload-progress-bar {
+    height: 100%;
+    background: #8D0A0A;
+    transition: width 0.3s ease-out;
+    box-shadow: 0 0 10px rgba(141, 10, 10, 0.3);
+}
+
+.cbc-upload-box.uploaded .cbc-upload-label span {
+    color: #027A48;
+    font-weight: 500;
+}
+
+.cbc-upload-box.error .cbc-upload-label span {
+    color: #B42318;
+}
+
+/* Modals */
+.cbc-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+
+.cbc-modal-box {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: modalSlideUp 0.3s ease-out;
+}
+
+.cbc-modal-header {
+    padding: 1.5rem 2rem 0.5rem;
+}
+
+.cbc-modal-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #101828;
+    font-weight: 600;
+}
+
+.cbc-modal-body {
+    padding: 0.5rem 2rem 1.5rem;
+}
+
+.cbc-modal-body p {
+    font-size: 0.95rem;
+    color: #667085;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.cbc-modal-footer {
+    padding: 1rem 2rem 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.cbc-modal-btn-no {
+    background: none;
+    border: none;
+    color: #8D0A0A;
+    font-weight: 600;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.cbc-modal-btn-yes {
+    background: #8D0A0A;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+/* Success Modal */
+.cbc-success-modal {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem 1.5rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    position: relative;
+    animation: modalPopIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cbc-success-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: #98A2B3;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.cbc-success-close:hover {
+    background: #F2F4F7;
+    color: #667085;
+}
+
+.cbc-success-header {
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.cbc-success-logo {
+    height: 40px;
+    width: auto;
+}
+
+.cbc-success-title {
+    font-size: 1.25rem;
+    color: #101828;
+    margin: 1rem 0 1.5rem;
+    font-weight: 600;
+}
+
+.cbc-success-icon-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+
+.cbc-success-circle {
+    width: 90px;
+    height: 90px;
+    background: #62C12D;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(98, 193, 45, 0.3);
+}
+
+.cbc-success-btn {
+    width: 100%;
+    background: #62C12D;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+.cbc-success-btn:hover {
+    background: #55a827;
+}
+
+@keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalPopIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes circleScale {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* PIN Loader Styles */
+.cbc-input-with-loader {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.cbc-input-spinner {
+    position: absolute;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid #F3F4F6;
+    border-top: 2.5px solid #8D0A0A;
+    border-radius: 50%;
+    animation: cbcSpinner 0.8s linear infinite;
+}
+
+@keyframes cbcSpinner {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Validation Styling */
+.cbc-input-group.has-error .cbc-input {
+    border-color: #D92D20;
+    background-color: #FEF3F2;
+}
+
+.cbc-input-group.has-error .cbc-input:focus {
+    box-shadow: 0 0 0 4px #FEE4E2;
+}
+
+.cbc-error-hint {
+    display: block;
+    color: #D92D20;
+    font-size: 0.75rem;
+    margin-top: 4px;
+    font-weight: 500;
+}

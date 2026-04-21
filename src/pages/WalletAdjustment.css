@@ -1,0 +1,240 @@
+.wa-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    background-color: #F8F9FA;
+}
+
+.wa-top-bar {
+    background-color: #8D0A0A;
+    color: white;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.wa-content {
+    padding: 1.5rem 2rem;
+    max-width: 1200px;
+}
+
+.wa-page-title {
+    font-size: 1.5rem;
+    color: #1D2939;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.wa-card {
+    background: white;
+    border: 1px solid #EAECF0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+}
+
+.wa-card-title {
+    font-size: 1.1rem;
+    color: #101828;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* Search Form */
+.wa-search-form {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.wa-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.wa-field-label {
+    font-size: 0.85rem;
+    color: #667085;
+    font-weight: 500;
+}
+
+/* Floating Label for Search */
+.wa-floating-label {
+    position: relative;
+    padding-top: 10px;
+}
+
+.wa-floating-label input {
+    width: 100%;
+    border: 1px solid #D0D5DD;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    background: white;
+    transition: all 0.2s;
+}
+
+.wa-floating-label label {
+    position: absolute;
+    left: 12px;
+    top: 20px;
+    color: #667085;
+    background: white;
+    padding: 0 4px;
+    transition: all 0.2s;
+    pointer-events: none;
+}
+
+.wa-floating-label input:focus + label,
+.wa-floating-label input:not(:placeholder-shown) + label {
+    top: 0px;
+    left: 10px;
+    font-size: 0.75rem;
+    color: #8D0A0A;
+}
+
+.wa-floating-label input:focus {
+    border-color: #8D0A0A;
+    box-shadow: 0 0 0 4px rgba(141, 10, 10, 0.05);
+    outline: none;
+}
+
+/* Form Grid */
+.wa-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2rem;
+}
+
+.wa-input, .wa-select {
+    width: 100%;
+    border: 1px solid #D0D5DD;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    background: white;
+    transition: border-color 0.2s;
+}
+
+.wa-input-readonly {
+    background-color: #F9FAFB;
+    color: #667085;
+    border-color: #F2F4F7;
+}
+
+.wa-input:focus, .wa-select:focus {
+    border-color: #8D0A0A;
+    outline: none;
+}
+
+/* Buttons */
+.wa-btn-maroon {
+    background-color: #8D0A0A;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.wa-btn-maroon:hover {
+    background-color: #720808;
+}
+
+.wa-search-btn {
+    height: 44px;
+    min-width: 100px;
+}
+
+.wa-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.wa-btn-cancel {
+    background: white;
+    border: none;
+    color: #F04438;
+    padding: 10px 24px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.wa-btn-cancel:hover {
+    text-decoration: underline;
+}
+
+/* Modal Implementation */
+.wa-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000;
+}
+
+.wa-success-modal {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 20px 24px -4px rgba(16, 24, 40, 0.1);
+    animation: slideUp 0.3s ease-out;
+}
+
+.wa-modal-logo {
+    margin-bottom: 2rem;
+}
+.wa-modal-logo img {
+    height: 32px; object-fit: contain;
+}
+
+.wa-modal-icon-wrap {
+    display: flex; justify-content: center; margin-bottom: 1.5rem;
+}
+
+.wa-check-circle {
+    width: 100px; height: 100px;
+    background: #4ADE80;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 8px #DCFCE7;
+}
+
+.wa-check-circle svg {
+    width: 50px; height: 50px;
+    fill: none; stroke: white; stroke-width: 3;
+    stroke-linecap: round; stroke-linejoin: round;
+}
+
+.wa-modal-msg {
+    font-size: 1.25rem; color: #101828; font-weight: 600;
+    margin-bottom: 2.5rem;
+}
+
+.wa-modal-btn {
+    width: 100%;
+    background-color: #8D0A0A;
+    color: white; border: none;
+    padding: 12px; border-radius: 8px;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+}
+
+.wa-modal-btn:hover { background-color: #720808; }
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.flex-1 { flex: 1; }
