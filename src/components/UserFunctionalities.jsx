@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, X } from 'lucide-react';
+import { updateFeaturesRequest } from '../services/authService';
+import toast from 'react-hot-toast';
 import './UserFunctionalities.css';
 
 const ALL_FEATURES = [
@@ -14,13 +16,19 @@ const ALL_FEATURES = [
     { id: "99", featureName: "Wallet Topup" }
 ];
 
-const UserFunctionalities = ({ user, onBack, onSave }) => {
-    // Initializing selected from user's current features (if any)
+const UserFunctionalities = ({ user, onBack, onSave, token }) => {
     const [selectedFeatures, setSelectedFeatures] = useState([]);
+    const [showModal, setShowModal] = useState(false);
+    const [comments, setComments] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     useEffect(() => {
-        // Extract features from API response structure (nested in '5' or directly in rec)
-        const currentFeatures = user['5']?.productFeatures || user.productFeatures || [];
+        // Extract features from the correct path: productFeatureRemarks.newlyAssignedFeatures
+        const currentFeatures = 
+            user?.productFeatureRemarks?.newlyAssignedFeatures || 
+            user['5']?.productFeatures || 
+            user.productFeatures || 
+            [];
         setSelectedFeatures(currentFeatures);
     }, [user]);
 
@@ -42,6 +50,56 @@ const UserFunctionalities = ({ user, onBack, onSave }) => {
 
     const handleDeselectAll = () => {
         setSelectedFeatures([]);
+    };
+
+    const handleProceed = async () => {
+        if (!comments.trim()) {
+            toast.error('Please enter comments');
+            return;
+        }
+
+        setIsSubmitting(true);
+        const loadToast = toast.loading('Updating features...');
+
+        try {
+            const username = user.username || user['1']?.userName || '';
+            
+            // Derive role based on username
+            let role = 'Agent';
+            if (username.startsWith('CBCM')) {
+                role = 'CBC Maker';
+            } else if (username.startsWith('CBC')) {
+                role = 'CBC';
+            }
+
+            const payload = {
+                username: username,
+                newProductFeatures: selectedFeatures,
+                role: role,
+                comments: comments
+            };
+
+            const response = await updateFeaturesRequest(payload, token);
+
+            const isSuccess = response && (
+                response.success === true || 
+                String(response.status_code) === "200" || 
+                String(response.statusCode) === "200" ||
+                response.status?.toUpperCase() === 'SUCCESS'
+            );
+
+            if (isSuccess) {
+                toast.success(response.message || 'Feature update request submitted successfully!', { id: loadToast });
+                setShowModal(false);
+                onSave(); // Trigger refresh and back in parent
+            } else {
+                throw new Error(response.message || 'Update failed');
+            }
+        } catch (error) {
+            toast.error(error.message || 'Failed to update features', { id: loadToast });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -96,10 +154,42 @@ const UserFunctionalities = ({ user, onBack, onSave }) => {
 
                 {/* Footer Actions */}
                 <div className="func-footer">
-                    <button className="save-btn" onClick={() => onSave(selectedFeatures)}>Save</button>
+                    <button className="save-btn" onClick={() => setShowModal(true)}>Save</button>
                     <button className="cancel-link-btn" onClick={onBack}>Cancel</button>
                 </div>
             </div>
+
+            {/* Comments Modal */}
+            {showModal && (
+                <div className="modal-backdrop">
+                    <div className="request-modal">
+                        <div className="modal-header-simple">
+                            <h3>Update Feature Request</h3>
+                            <button className="close-modal-btn" onClick={() => setShowModal(false)}>
+                                <X size={20} />
+                            </button>
+                        </div>
+                        <div className="modal-body-simple">
+                            <textarea 
+                                className="comment-textarea"
+                                placeholder="Enter comments here..."
+                                value={comments}
+                                onChange={(e) => setComments(e.target.value)}
+                                disabled={isSubmitting}
+                            ></textarea>
+                        </div>
+                        <div className="modal-footer-simple">
+                            <button 
+                                className="proceed-btn" 
+                                onClick={handleProceed}
+                                disabled={isSubmitting}
+                            >
+                                {isSubmitting ? 'Processing...' : 'Proceed'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

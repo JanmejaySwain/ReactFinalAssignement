@@ -412,6 +412,34 @@ export const cbcOnboard = async (payload, token) => {
 };
 
 /**
+ * Update Product Features Request (Maker)
+ */
+export const updateFeaturesRequest = async (payload, token) => {
+    try {
+        const url = '/api-maker/user_onboarding/update-features-request';
+        
+        const response = await axios.post(url, payload, {
+            headers: {
+                'Authorization': token,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (response.data && response.data.ResponseData) {
+            const decData = await decryptData(response.data.ResponseData);
+            return typeof decData === 'string' ? JSON.parse(decData) : decData;
+        }
+        return response.data;
+    } catch (error) {
+        console.error('Feature update request failed:', error);
+        if (error.response && error.response.data) {
+            throw error.response.data;
+        }
+        throw error;
+    }
+};
+
+/**
  * Fetch City/State/District by PIN
  */
 export const fetchAddressByPin = async (pin) => {

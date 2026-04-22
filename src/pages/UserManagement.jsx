@@ -12,6 +12,7 @@ const UserManagement = ({ userData, dashboardData, activeTab, onTitleChange }) =
     const [searchResults, setSearchResults] = useState(null);
     const [errorMsg, setErrorMsg] = useState('');
     const [loading, setLoading] = useState(false);
+    const [lastSearchPayload, setLastSearchPayload] = useState(null);
     const [detailsData, setDetailsData] = useState(null);
     const [detailsLoading, setDetailsLoading] = useState(false);
     const [detailsSuccessMsg, setDetailsSuccessMsg] = useState('');
@@ -46,6 +47,7 @@ const UserManagement = ({ userData, dashboardData, activeTab, onTitleChange }) =
         setLoading(true);
         setErrorMsg('');
         setSearchResults(null);
+        setLastSearchPayload(payload);
         try {
             const results = await fetchUserList(payload, loggedInUserType, token);
             if (results?.success === false) {
@@ -112,9 +114,10 @@ const UserManagement = ({ userData, dashboardData, activeTab, onTitleChange }) =
         setSelectedUserForFeatures(null);
     };
 
-    const handleSaveFeatures = (features) => {
-        console.log('Saving features for:', selectedUserForFeatures?.username, features);
-        toast.success(`Features updated for ${selectedUserForFeatures?.username}`);
+    const handleSaveFeatures = async () => {
+        if (lastSearchPayload) {
+            await handleSearch(lastSearchPayload);
+        }
         handleBackToList();
     };
 
@@ -138,6 +141,7 @@ const UserManagement = ({ userData, dashboardData, activeTab, onTitleChange }) =
                 user={selectedUserForFeatures}
                 onBack={handleBackToList}
                 onSave={handleSaveFeatures}
+                token={token}
             />
         );
     }
