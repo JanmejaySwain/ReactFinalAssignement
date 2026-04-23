@@ -125,7 +125,7 @@ const UserDetails = ({ data, onBack, successMsg, isMaker, token }) => {
                         </div>
                     )}
                     
-                    {!isMaker && (
+                    {!isMaker && isPending && (
                         <button 
                             className="status-update-btn" 
                             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'transparent', border: 'none', color: '#991B1B', fontWeight: 500, fontFamily: 'inherit', cursor: 'pointer', fontSize: '0.9rem' }}

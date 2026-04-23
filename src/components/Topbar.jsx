@@ -1,20 +1,36 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Bell, ChevronDown, User, Key, LogOut } from 'lucide-react';
 
 const Topbar = ({ title, userName, onOpenProfile, onOpenChangePassword, onLogout }) => {
     const [showProfileMenu, setShowProfileMenu] = useState(false);
+    const profileMenuRef = useRef(null);
 
     const handleAction = (callback) => {
         setShowProfileMenu(false);
         callback();
     };
 
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (profileMenuRef.current && !profileMenuRef.current.contains(event.target)) {
+                setShowProfileMenu(false);
+            }
+        };
+
+        if (showProfileMenu) {
+            document.addEventListener('mousedown', handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [showProfileMenu]);
+
     return (
         <header className="topbar">
             <div className="page-title">{title || 'Dashboard'}</div>
             
             <div className="topbar-right">
-                {/* ... bell ... */}
                 <div className="notification-bell">
                     <Bell size={24} />
                     <div className="notification-dot"></div>
@@ -22,6 +38,7 @@ const Topbar = ({ title, userName, onOpenProfile, onOpenChangePassword, onLogout
 
                 <div 
                     className="user-profile" 
+                    ref={profileMenuRef}
                     onClick={() => setShowProfileMenu(!showProfileMenu)}
                 >
                     <img 
